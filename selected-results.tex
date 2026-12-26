@@ -1,0 +1,65 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=.77in,bottom=.75in,left=1in,right=1in]{geometry}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\usepackage{lmodern,amsmath,amssymb,xcolor}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{22,69,88}
+\definecolor{rust}{RGB}{143,56,28}
+\definecolor{ruleline}{RGB}{114,145,154}
+\hypersetup{pdftitle={Selected results: Polynomial decay of the domain-wall energy in the two-dimensional Gaussian Edwards--Anderson model},pdfauthor={},pdfsubject={Anonymous research draft, version 1},colorlinks=true,urlcolor=ink}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\E}{\mathbb E}
+\newcommand{\parthead}[3]{\par\vspace{11pt}
+ {\sffamily\bfseries\color{rust}#1}\quad
+ {\color{ink}\sffamily\bfseries #2}\hfill
+ {\color{ink}\sffamily\small #3}\par\nobreak\smallskip}
+\begin{document}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+{\color{ink}\sffamily\small\bfseries SELECTED RESULTS\hfill ANONYMOUS DRAFT \enspace$\cdot$\enspace v1}\par\vspace{4pt}
+{\color{ink}\hrule height .85pt}\vspace{10pt}
+{\LARGE Polynomial decay of the domain-wall energy in the\\[2pt]
+two-dimensional Gaussian Edwards--Anderson model\par}
+\vspace{6pt}
+{\large\itshape How much energy does it cost to force a domain wall across a spin glass?\par}
+
+\parthead{01}{The square torus}{Theorem 1.1, p.~2 \enspace$\cdot$\enspace Corollary 1.1, p.~3}
+On the $L\times L$ torus, give each nearest-neighbor bond an independent standard Gaussian coupling. At zero field, reverse the signs of the couplings across one seam. Write $D_L$ for the change in the minimum energy of the same sample and $m_L=\E|D_L|$. There are absolute constants $c,C>0$ and $0<\gamma\le a<1$ such that
+\[
+  c(R/r)^\gamma\le \frac{m_r}{m_R}\le C(R/r)^a
+  \qquad\text{for all integers }3\le r\le R.
+\]
+Thus $c'L^{-a}\le m_L\le C'L^{-\gamma}$. The stiffness exponent
+$\lim_{L\to\infty}\log m_L/\log L$, if it exists, lies strictly between $-1$ and~$0$. The paper leaves open whether this limit exists.
+For the same observable the root mean square satisfies \mbox{$m_L\le(\E D_L^2)^{1/2}\le\sqrt{2}\,m_L$}.
+
+\parthead{02}{Long rectangles}{Proposition D.1, p.~92}
+On an open $n\times w$ rectangle, fix the two end columns at $+1$ and leave the other sides free. Let $D_{n,w}$ be \emph{half} the absolute ground-state energy change when one end is reversed. Then
+\[
+ \E D_{n,w}\asymp (w/n)m_w \qquad(n\ge w\ge 3).
+\]
+Let $d_{n,w}$ be the right density of $D_{n,w}$ at zero and put $\kappa_w=\lim_{n\to\infty}d_{n,w}/(n-1)$ for fixed $w$. When $w=o(n)$, $(n-1)\kappa_w D_{n,w}$ converges to a mean-one exponential law, with convergence of every fixed positive moment. More precisely, for $N=n-1\ge w$ and $s\ge0$,
+\[
+   \left|\mathbb P(N\kappa_w D_{n,w}>s)-e^{-s}\right|
+       \le C\sqrt{w/N}\,e^{-cs}.
+\]
+This extends the exponential limit of \href{https://doi.org/10.5281/zenodo.25649493}{Shmalo (2026)} to all sublinear widths for the energy difference. The location and size of the wall are separate questions.
+
+\parthead{03}{A path identity}{Appendix A, equation (A.1), p.~68}
+On a finite connected loopless multigraph, assign independent exponential costs with rates $c_e>0$. Independently choose $T$ uniformly among even-cardinality vertex sets. Minimize total cost over edge sets with odd-degree set $T$. For distinct $x,y$, replacing $T$ by $T\triangle\{x,y\}$ changes the minimizer along a path. Read from $x$ to $y$, it has the law of the path in the minimum-cost spanning tree directed toward $y$, with independent exponential costs of rate $c_e$ on each orientation of $e$.
+
+\smallskip
+\textit{Example.} On a triangle with unit rates, the path between two given vertices passes through the third with probability $3/8$ in both constructions (p.~68).
+
+\vfill
+{\color{ruleline}\hrule height .55pt}
+\smallskip
+{\sffamily\color{ink}\small This anonymous draft is shared for independent verification. A revised version may later be submitted to a journal.\par}
+\end{document}
